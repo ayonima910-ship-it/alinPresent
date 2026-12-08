@@ -1,0 +1,394 @@
+/* Problem Slide, MathTex & Error/Empty/Loading States */
+
+.problem-layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 0.36fr 0.64fr;
+  gap: var(--spacing-20);
+  min-height: 0;
+}
+
+.problem-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.problem-header-block {
+  padding: 0 var(--spacing-4) var(--spacing-8);
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.slide-h1 {
+  font-family: var(--font-signifier);
+  font-weight: var(--font-weight-regular);
+  font-size: 28px;
+  line-height: 1.18;
+  letter-spacing: -0.42px;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+/* Neutral Card & Accent Blush Peach Card (max 1 peach surface per slide) */
+.rail-panel {
+  padding: 13px 18px;
+  background-color: var(--bg-card-mist);
+  border: none;
+  border-radius: var(--radius-cards);
+  box-shadow: none;
+}
+
+.rail-panel--surface {
+  background-color: var(--bg-card-mist);
+}
+
+.rail-panel--correction {
+  background-color: var(--blush-bg);
+  color: var(--blush-ink);
+  border: none;
+  border-radius: var(--radius-cards);
+  box-shadow: none;
+}
+
+.panel-h2 {
+  font-family: var(--font-sohne);
+  font-size: 14.5px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.13px;
+  margin: 0 0 5px;
+  color: var(--ink-primary);
+}
+
+.rail-panel--correction .panel-h2,
+.rail-panel--correction .correction-text {
+  color: var(--blush-ink);
+}
+
+.problem-text {
+  font-size: 13px;
+  line-height: 1.43;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.problem-parts {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.problem-part-item {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.problem-part-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--ink-primary);
+}
+
+.source-caption {
+  margin: 7px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--quiet-border);
+  font-size: 11.5px;
+  color: var(--ink-tertiary);
+}
+
+.material-text,
+.correction-text {
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+/* Right Derivation Stage (Mist Gray Neutral Card container) */
+.derivation-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  background-color: var(--bg-card-mist);
+  border: none;
+  border-radius: var(--radius-cards);
+  box-shadow: none;
+  padding: 14px 18px;
+  overflow: hidden;
+}
+
+.derivation-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding-bottom: var(--spacing-8);
+  border-bottom: 1px solid var(--quiet-border);
+  flex-shrink: 0;
+}
+
+.derivation-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.derivation-h2 {
+  font-family: var(--font-signifier);
+  font-size: 20px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.3px;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.step-badge {
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: var(--font-weight-w450);
+  padding: 3px var(--spacing-12);
+  border-radius: var(--radius-buttons);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-border);
+}
+
+.derivation-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-dot-btn {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--quiet-border);
+  border-radius: var(--radius-buttons);
+  background-color: transparent;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: var(--font-weight-w450);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.step-dot-btn:hover:not(:disabled) {
+  border-color: var(--ghost-border);
+  background-color: var(--bg-elevated);
+}
+
+.step-dot-btn[aria-pressed="true"] {
+  background-color: var(--cta-fill);
+  color: var(--cta-text);
+  border-color: var(--cta-fill);
+}
+
+.derivation-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.step-card {
+  padding: 11px 15px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--hairline-border);
+  border-radius: var(--radius-elevatedcards);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  animation: stepReveal 160ms ease-out;
+}
+
+.step-card--full {
+  grid-column: 1 / -1;
+}
+
+/* Active step card lifted as Floating Product Artifact */
+.step-card--active {
+  border-color: transparent;
+  box-shadow: var(--artifact-shadow);
+}
+
+/* Conclusion card uses Blush Peach ONLY when no correction note exists on the slide */
+.step-card--conclusion {
+  background-color: var(--blush-bg);
+  color: var(--blush-ink);
+  border-color: transparent;
+}
+
+.step-card--conclusion .step-card-h3,
+.step-card--conclusion .step-desc {
+  color: var(--blush-ink);
+}
+
+.step-card--conclusion .step-num-tag {
+  background-color: var(--blush-ink);
+  color: var(--blush-bg);
+}
+
+.step-card--conclusion .math-display-box {
+  background-color: var(--blush-math-bg);
+  border-color: var(--blush-border);
+  color: var(--blush-ink);
+}
+
+/* Guardrail: max 1 Blush Peach card per slide when rail-panel--correction is already present */
+.problem-layout:has(.rail-panel--correction) .step-card--conclusion {
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--ghost-border);
+}
+
+.problem-layout:has(.rail-panel--correction) .step-card--conclusion .step-card-h3,
+.problem-layout:has(.rail-panel--correction) .step-card--conclusion .step-desc {
+  color: var(--ink-primary);
+}
+
+.problem-layout:has(.rail-panel--correction) .step-card--conclusion .step-num-tag {
+  background-color: var(--cta-fill);
+  color: var(--cta-text);
+}
+
+.problem-layout:has(.rail-panel--correction) .step-card--conclusion .math-display-box {
+  background-color: var(--bg-math);
+  border-color: var(--hairline-border);
+  color: var(--ink-primary);
+}
+
+.step-card-h3 {
+  font-family: var(--font-sohne);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.12px;
+  margin: 0;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.step-num-tag {
+  font-family: var(--font-sohne);
+  font-size: 11.5px;
+  font-weight: var(--font-weight-medium);
+  padding: 1px 8px;
+  border-radius: var(--radius-buttons);
+  background-color: var(--cta-fill);
+  color: var(--cta-text);
+}
+
+.step-desc {
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.step-math-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.math-display-box {
+  padding: 5px 10px;
+  background-color: var(--bg-math);
+  border: 1px solid var(--hairline-border);
+  border-radius: var(--radius-smallcards);
+  overflow-x: auto;
+  font-size: 0.92rem;
+}
+
+/* Empty & Error & Loading States (R-27) */
+.empty-derivation {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-28);
+  background-color: var(--bg-elevated);
+  border: none;
+  border-radius: var(--radius-cards);
+  box-shadow: var(--artifact-shadow);
+}
+
+.empty-derivation-title {
+  font-family: var(--font-signifier);
+  font-size: 24px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.36px;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.empty-derivation-desc {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 48ch;
+}
+
+.state-panel {
+  padding: var(--spacing-28);
+  margin: auto;
+  max-width: 560px;
+  background-color: var(--bg-elevated);
+  border: none;
+  border-radius: var(--radius-cards);
+  box-shadow: var(--artifact-shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.math-error-fallback {
+  display: inline-block;
+  padding: 2px 8px;
+  border: none;
+  background-color: var(--blush-bg);
+  color: var(--blush-ink);
+  font-size: 12.5px;
+  border-radius: var(--radius-images);
+}
+
+/* KaTeX alignment tweaks inside 16:9 stage */
+.katex-display {
+  margin: 0.16em 0 !important;
+}
+
+@keyframes stepReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

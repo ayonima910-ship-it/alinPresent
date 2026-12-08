@@ -1,0 +1,232 @@
+/* Cover Slide: Editorial Signifier headline, Neutral Card mist panels, and elevated member artifacts */
+
+.cover-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: var(--spacing-28);
+  align-items: stretch;
+}
+
+.cover-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px var(--spacing-32);
+  background-color: var(--bg-stage);
+  border: 1px solid var(--hairline-border);
+  border-radius: var(--radius-cards);
+  box-shadow: none;
+}
+
+.folio-eyebrow {
+  font-family: var(--font-sohne);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-tertiary);
+  margin: 0 0 var(--spacing-8);
+}
+
+.cover-h1 {
+  font-family: var(--font-signifier);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-heading);
+  line-height: 1.18;
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 var(--spacing-12);
+  color: var(--ink-primary);
+}
+
+.cover-lead {
+  font-family: var(--font-sohne);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.42;
+  color: var(--ink-secondary);
+  margin: 0 0 18px;
+  max-width: 60ch;
+}
+
+.section-heading {
+  font-family: var(--font-signifier);
+  font-weight: var(--font-weight-regular);
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  margin: 0 0 10px;
+  color: var(--ink-primary);
+}
+
+.scope-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-16);
+  margin: 0 0 18px;
+}
+
+.scope-box {
+  padding: var(--spacing-16) 18px;
+  background-color: var(--bg-card-mist);
+  border: none;
+  border-radius: var(--radius-elevatedcards);
+  box-shadow: none;
+}
+
+.scope-box-title {
+  font-family: var(--font-sohne);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.14px;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+
+.scope-box-text {
+  font-size: 13.5px;
+  font-weight: var(--font-weight-regular);
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.cover-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Neutral Card for Team Panel */
+.team-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px var(--spacing-24);
+  background-color: var(--bg-card-mist);
+  border: none;
+  border-radius: var(--radius-cards);
+  box-shadow: none;
+}
+
+.team-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--quiet-border);
+}
+
+.team-slots-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) 18px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--hairline-border);
+  border-radius: var(--radius-elevatedcards);
+  box-shadow: none;
+}
+
+.member-card:first-child {
+  border-color: transparent;
+  box-shadow: var(--artifact-shadow);
+}
+
+.member-slot-index {
+  font-family: var(--font-sohne);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink-secondary);
+  min-width: 82px;
+}
+
+.member-meta {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.member-name {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink-primary);
+}
+
+.member-name--empty {
+  color: var(--ink-secondary);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+}
+
+.member-nim {
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.member-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.member-form-row {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: 10px;
+  padding: var(--spacing-8) var(--spacing-12);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--hairline-border);
+  border-radius: var(--radius-elevatedcards);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: var(--font-weight-w450);
+  color: var(--ink-secondary);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px var(--spacing-12);
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  background-color: var(--bg-stage);
+  border: 1px solid var(--hairline-border);
+  border-radius: var(--radius-inputs);
+}
+
+.team-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-8);
+}
+
+.team-note {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin: 10px 0 0;
+}
